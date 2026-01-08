@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Trail Viewer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .loading {
+      text-align: center;
+      color: #666;
+      padding: 40px;
+    }
+
+    .error {
+      background: #fee;
+      color: #c33;
+      padding: 15px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+
+    .trace-list {
+      list-style: none;
+    }
+
+    .trace-item {
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .trace-item:hover {
+      background: #f9f9f9;
+    }
+
+    .trace-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .trace-agent {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .trace-timestamp {
+      color: #666;
+      font-size: 0.9em;
+    }
+
+    .trace-stats {
+      color: #666;
+      font-size: 0.9em;
+    }
+
+    .detail-view {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      padding: 20px;
+      overflow: auto;
+    }
+
+    .detail-view.active {
+      display: block;
+    }
+
+    .detail-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #666;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .close-btn:hover {
+      background: #555;
+    }
+
+    .detail-header {
+      margin-bottom: 30px;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 15px;
+    }
+
+    .detail-header h2 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .detail-meta {
+      color: #666;
+      font-size: 0.95em;
+    }
+
+    .decision-list {
+      list-style: none;
+    }
+
+    .decision-item {
+      background: #f9f9f9;
+      border-left: 4px solid #4a90e2;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 4px;
+    }
+
+    .decision-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .decision-type {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .decision-timestamp {
+      color: #666;
+      font-size: 0.85em;
+    }
+
+    .decision-reasoning {
+      background: white;
+      padding: 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      color: #444;
+    }
+
+    .decision-data {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .data-section {
+      background: white;
+      padding: 10px;
+      border-radius: 4px;
+    }
+
+    .data-label {
+      font-weight: 600;
+      font-size: 0.85em;
+      color: #666;
+      margin-bottom: 5px;
+    }
+
+    .data-value {
+      font-family: monospace;
+      font-size: 0.9em;
+      color: #333;
+      word-break: break-all;
+    }
+
+    .action-item {
+      background: #f0f8ff;
+      border-left: 4px solid #5cb85c;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 4px;
+    }
+
+    .action-type {
+      font-weight: 600;
+      color: #333;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Audit Trail Viewer</h1>
+
+    <div id="error-message" class="error" style="display: none;"></div>
+    <div id="loading" class="loading">Loading traces...</div>
+
+    <ul id="trace-list" class="trace-list" style="display: none;"></ul>
+  </div>
+
+  <div id="detail-view" class="detail-view">
+    <div class="detail-content">
+      <button class="close-btn" onclick="closeDetail()">Close</button>
+      <div id="detail-body"></div>
+    </div>
+  </div>
+
+  <script>
+    let traces = [];
+
+    async function loadTraces() {
+      try {
+        const response = await fetch('/traces');
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        traces = await response.json();
+        displayTraces();
+      } catch (error) {
+        showError('Failed to load traces: ' + error.message);
+      } finally {
+        document.getElementById('loading').style.display = 'none';
+      }
+    }
+
+    function displayTraces() {
+      const listEl = document.getElementById('trace-list');
+      listEl.style.display = 'block';
+
+      if (traces.length === 0) {
+        listEl.innerHTML = '<li style="padding: 20px; text-align: center; color: #666;">No traces found</li>';
+        return;
+      }
+
+      listEl.innerHTML = traces.map(trace => {
+        const timestamp = new Date(trace.timestamp).toLocaleString();
+        const decisionCount = trace.decisions?.length || 0;
+        const actionCount = trace.actions?.length || 0;
+
+        return `
+          <li class="trace-item" onclick="showDetail('${trace.trace_id}')">
+            <div class="trace-header">
+              <span class="trace-agent">${trace.agent_id}</span>
+              <span class="trace-timestamp">${timestamp}</span>
+            </div>
+            <div class="trace-stats">
+              ${decisionCount} decision${decisionCount !== 1 ? 's' : ''},
+              ${actionCount} action${actionCount !== 1 ? 's' : ''}
+            </div>
+          </li>
+        `;
+      }).join('');
+    }
+
+    async function showDetail(traceId) {
+      try {
+        const response = await fetch(`/traces/${traceId}`);
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        const trace = await response.json();
+        displayDetail(trace);
+      } catch (error) {
+        showError('Failed to load trace details: ' + error.message);
+      }
+    }
+
+    function displayDetail(trace) {
+      const timestamp = new Date(trace.timestamp).toLocaleString();
+
+      const decisionsHtml = (trace.decisions || []).map(decision => {
+        const decTimestamp = new Date(decision.timestamp).toLocaleString();
+        const actionsHtml = (decision.actions || []).map(action => `
+          <div class="action-item">
+            <div class="action-type">${action.action_type}</div>
+          </div>
+        `).join('');
+
+        return `
+          <li class="decision-item">
+            <div class="decision-header">
+              <span class="decision-type">${decision.decision_type}</span>
+              <span class="decision-timestamp">${decTimestamp}</span>
+            </div>
+            ${decision.reasoning ? `
+              <div class="decision-reasoning">
+                <div class="data-label">Reasoning:</div>
+                ${decision.reasoning}
+              </div>
+            ` : ''}
+            <div class="decision-data">
+              <div class="data-section">
+                <div class="data-label">Input:</div>
+                <div class="data-value">${JSON.stringify(decision.input_data, null, 2)}</div>
+              </div>
+              <div class="data-section">
+                <div class="data-label">Output:</div>
+                <div class="data-value">${JSON.stringify(decision.output_data, null, 2)}</div>
+              </div>
+            </div>
+            ${actionsHtml}
+          </li>
+        `;
+      }).join('');
+
+      document.getElementById('detail-body').innerHTML = `
+        <div class="detail-header">
+          <h2>Trace: ${trace.trace_id}</h2>
+          <div class="detail-meta">
+            <div>Agent: ${trace.agent_id}</div>
+            <div>Started: ${timestamp}</div>
+          </div>
+        </div>
+        <ul class="decision-list">
+          ${decisionsHtml || '<li style="padding: 20px; text-align: center; color: #666;">No decisions recorded</li>'}
+        </ul>
+      `;
+
+      document.getElementById('detail-view').classList.add('active');
+    }
+
+    function closeDetail() {
+      document.getElementById('detail-view').classList.remove('active');
+    }
+
+    function showError(message) {
+      const errorEl = document.getElementById('error-message');
+      errorEl.textContent = message;
+      errorEl.style.display = 'block';
+    }
+
+    // Close detail view when clicking outside
+    document.getElementById('detail-view').addEventListener('click', (e) => {
+      if (e.target.id === 'detail-view') {
+        closeDetail();
+      }
+    });
+
+    // Load traces on page load
+    loadTraces();
+  </script>
+</body>
+</html>

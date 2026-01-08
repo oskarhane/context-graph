@@ -1,0 +1,98 @@
+# Context Graph Demos
+
+Enterprise AI agent scenarios showcasing context-graph library usage.
+
+## Prerequisites
+
+- Bun runtime installed
+- Neo4j database running (see main README for setup)
+- Environment variables configured in `.env`
+
+## Running Demos
+
+Each demo is a standalone TypeScript file that can be run with:
+
+```bash
+bun run demos/01-basic-trace.ts
+bun run demos/02-ecommerce-order.ts
+bun run demos/03-support-ticket.ts
+bun run demos/04-finance-reconciliation.ts
+bun run demos/05-multi-agent.ts
+bun run demos/06-replay-debug.ts
+bun run demos/07-query-precedent.ts
+bun run demos/08-bulk-analysis.ts
+bun run demos/09-full-demo-agent.ts
+# Or use the shortcut:
+bun run demo-agent
+```
+
+## Available Demos
+
+1. **01-basic-trace.ts** - Basic trace capture fundamentals
+2. **02-ecommerce-order.ts** - E-commerce order processing with inventory, pricing, fraud checks
+3. **03-support-ticket.ts** - Customer support ticket routing and escalation
+4. **04-finance-reconciliation.ts** - Invoice matching and exception handling
+5. **05-multi-agent.ts** - Multi-agent coordination with shared context
+6. **06-replay-debug.ts** - Trace replay for debugging and analysis
+7. **07-query-precedent.ts** - Querying past traces for consistent decision-making
+8. **08-bulk-analysis.ts** - Batch processing and pattern analysis across traces
+9. **09-full-demo-agent.ts** - Complete loan approval agent with Anthropic Claude integration (see [09-full-demo-agent-result.md](09-full-demo-agent-result.md) for example output)
+
+## What to Look For
+
+### 01-basic-trace.ts
+- `startTrace()` - Initialize trace session
+- `logDecision()` - Capture decision with reasoning
+- `logAction()` - Record actions taken
+- `endTrace()` - Flush to persistence
+- Trace ID output for further exploration
+
+### 02-ecommerce-order.ts
+- Multi-step decision workflow (inventory → pricing → fraud → payment)
+- Entity linking (order_id, customer_id)
+- Realistic e-commerce data structures
+- Context capture from multiple sources
+
+### 03-support-ticket.ts
+- Ticket classification and routing logic
+- Human-in-the-loop approval patterns
+- Capturing context from ticket, customer history, policies
+- Escalation decision reasoning
+
+### 04-finance-reconciliation.ts
+- Rule-based matching logic
+- Exception handling and approval workflows
+- External system references (ERP integration)
+- Capturing "why" decisions were made
+
+### 05-multi-agent.ts
+- Agent coordination patterns
+- Querying another agent's trace for precedent
+- Passing context via trace_id
+- Handoff workflows between agents
+
+### 06-replay-debug.ts
+- Replaying traces step-by-step
+- Inspecting decisions and comparing outcomes
+- Verification against expected behavior
+- Debugging agent issues
+
+### 07-query-precedent.ts
+- Querying similar past decisions
+- Pattern matching across traces
+- Using precedent to inform new decisions
+- Consistency enforcement
+
+### 08-bulk-analysis.ts
+- Processing multiple traces in batch
+- Aggregate statistics (approval rates, decision times)
+- Pattern identification across many decisions
+- Performance evaluation metrics
+
+### 09-full-demo-agent.ts
+- Complete end-to-end loan approval workflow with 5 decision steps
+- Integration with Anthropic Claude API for AI-powered reasoning
+- Validation → risk assessment → employment verification → terms calculation → final approval
+- Real AI agent decision-making captured in trace graph
+- Neo4j query output for exploring trace in database
+- Example output available in [09-full-demo-agent-result.md](09-full-demo-agent-result.md)

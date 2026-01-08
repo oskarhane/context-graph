@@ -1,0 +1,69 @@
+{
+  "project": "context-graph",
+  "branchName": "ralph/fix-failing-tests",
+  "description": "Fix 2 failing tests in persister test suite - resolve test isolation issues causing unique constraint violations",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Fix LEADS_TO relationship test",
+      "description": "As a developer, I need the 'handles multiple decisions with LEADS_TO relationships' test to pass so the test suite validates relationship creation.",
+      "acceptanceCriteria": [
+        "Test creates 3 decisions with proper LEADS_TO chain",
+        "Query finds the complete d1→d2→d3 chain",
+        "Test passes consistently on repeated runs",
+        "No changes to persister.ts production code",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "Fixed by ensuring test uses same database as cleanup (added database parameter to session creation)"
+    },
+    {
+      "id": "US-002",
+      "title": "Fix write error handling test",
+      "description": "As a developer, I need the 'gracefully handles write errors' test to pass so error handling is verified.",
+      "acceptanceCriteria": [
+        "Test writes trace 'test-trace-6' successfully first time",
+        "Test writes duplicate trace and persister handles gracefully",
+        "Test writes new trace 'test-trace-7' successfully after error",
+        "Final query finds 'test-trace-7' in database",
+        "Test passes consistently on repeated runs",
+        "No changes to persister error handling logic",
+        "Typecheck passes"
+      ],
+      "priority": 2,
+      "passes": true,
+      "notes": "Fixed by ensuring test uses same database as cleanup (added database parameter to session creation)"
+    },
+    {
+      "id": "US-003",
+      "title": "Improve test isolation",
+      "description": "As a developer, I need tests to run independently so they don't affect each other.",
+      "acceptanceCriteria": [
+        "Each test starts with clean database state",
+        "afterEach cleanup removes all test data reliably",
+        "Tests can run in any order without failures",
+        "Tests can run repeatedly without failures",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": true,
+      "notes": "Root cause was test sessions not specifying database parameter, causing them to use different DB than afterEach cleanup. Fixed by adding { database } parameter to all session.create() calls in persister.test.ts:200 and :249"
+    },
+    {
+      "id": "US-004",
+      "title": "Fix test output",
+      "description": "I want to be able to trust the test output",
+      "acceptanceCriteria": [
+        "No errors or warnings in the test output",
+        "If something fails in a test, teh test should fail",
+        "Tests can run in any order without failures",
+        "Tests can run repeatedly without failures",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": true,
+      "notes": "Fixed by adding console.error spies in tests that intentionally trigger errors. persister.test.ts:214-281 now suppresses expected Neo4jError from duplicate write test. capture.test.ts:103-140 now suppresses expected 'Trace flush callback failed' error. Both tests verify errors are logged while keeping output clean."
+    }
+  ]
+}

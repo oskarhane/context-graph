@@ -1,0 +1,26 @@
+{
+  "name": "neo4j-context-graph",
+  "author": {
+    "name": "Oskar Hane",
+    "email": "oskar.hane@neo4j.com"
+  },
+  "module": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "typecheck": "bun --bun tsc --noEmit",
+    "test": "NEO4J_DATABASE=test bun test",
+    "setup-test-db": "bun run scripts/setup-test-db.ts",
+    "api": "bun run src/api/index.ts",
+    "demo-agent": "bun run demos/09-full-demo-agent.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.71.2",
+    "neo4j-driver": "^6.0.1"
+  }
+}
