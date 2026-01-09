@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { traceCapture } from "../src/trace/index.ts";
-import { closeDriver } from "../src/db/connection.ts";
+import { cleanup } from "../src/db/connection.ts";
 
 const MODEL = "claude-sonnet-4-20250514";
 
@@ -273,5 +273,5 @@ console.log("   WITH nodes, a, b WHERE elementId(a) < elementId(b)");
 console.log("   OPTIONAL MATCH (a)-[r]-(b)");
 console.log("   RETURN nodes, collect(DISTINCT r) AS relationships\n");
 
-// Close Neo4j driver to allow script to exit
-await closeDriver();
+// Cleanup all resources to allow script to exit
+await cleanup();

@@ -16,6 +16,7 @@
 import { traceCapture, tracePersister } from '../src/trace/index.ts';
 import { traceQueries } from '../src/api/queries.ts';
 import type { TraceResponse } from '../src/api/queries.ts';
+import { cleanup } from '../src/db/connection.ts';
 
 // Data structures
 interface LoanApplication {
@@ -559,6 +560,9 @@ async function runBulkAnalysisDemo() {
   console.log('  - Inform policy adjustments based on data\n');
 
   console.log(`Processed trace IDs: ${traceIds.slice(0, 3).join(', ')}... and ${traceIds.length - 3} more`);
+
+  // Cleanup resources to allow script to exit
+  await cleanup();
 }
 
 // Run the demo

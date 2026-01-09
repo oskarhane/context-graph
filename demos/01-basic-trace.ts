@@ -7,6 +7,7 @@
  */
 
 import { traceCapture } from '../src/trace/index.ts';
+import { cleanup } from '../src/db/connection.ts';
 
 async function runBasicTraceDemo() {
   console.log('=== Basic Trace Capture Demo ===\n');
@@ -78,6 +79,9 @@ async function runBasicTraceDemo() {
   console.log('=== Demo Complete ===');
   console.log(`\nTrace ID for further exploration: ${trace_id}`);
   console.log('This trace is now queryable for precedent analysis and debugging.');
+
+  // Cleanup resources to allow script to exit
+  await cleanup();
 }
 
 // Run the demo
