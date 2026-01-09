@@ -16,6 +16,7 @@
 
 import { traceCapture, tracePersister } from '../src/trace/index.ts';
 import { traceQueries } from '../src/api/queries.ts';
+import { cleanup } from '../src/db/connection.ts';
 
 // Shared data structures
 interface Contract {
@@ -399,6 +400,9 @@ async function runMultiAgentDemo() {
   console.log('  - Querying previous agent decisions for context');
   console.log('  - Building shared understanding across multi-agent workflows');
   console.log('  - Maintaining complete audit trail of coordination');
+
+  // Cleanup resources to allow script to exit
+  await cleanup();
 }
 
 // Run the demo

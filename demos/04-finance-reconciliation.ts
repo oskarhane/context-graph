@@ -14,6 +14,7 @@
  */
 
 import { traceCapture } from '../src/trace/index.ts';
+import { cleanup } from '../src/db/connection.ts';
 
 // Financial data structures
 interface PurchaseOrder {
@@ -621,6 +622,9 @@ async function runFinanceReconciliationDemo() {
     'including matching rules, discrepancy detection, exception approval reasoning,'
   );
   console.log('and external system integration (ERP references).');
+
+  // Cleanup resources to allow script to exit
+  await cleanup();
 }
 
 // Run the demo

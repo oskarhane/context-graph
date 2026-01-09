@@ -29,6 +29,17 @@ export async function closeDriver(): Promise<void> {
   }
 }
 
+/**
+ * Cleanup all resources (trace persister + Neo4j driver)
+ * Call this at the end of scripts/demos to allow clean exit
+ */
+export async function cleanup(): Promise<void> {
+  // Import here to avoid circular dependency
+  const { tracePersister } = await import('../trace/index.ts');
+  await tracePersister.close();
+  await closeDriver();
+}
+
 export async function testConnection(): Promise<boolean> {
   try {
     const driver = getDriver();

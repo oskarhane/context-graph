@@ -8,6 +8,7 @@
 
 import { traceCapture } from '../src/trace/index.ts';
 import { traceReplay } from '../src/trace/replay.ts';
+import { cleanup } from '../src/db/connection.ts';
 
 async function runReplayDemo() {
   console.log('=== Trace Replay & Debug Demo ===\n');
@@ -216,6 +217,9 @@ async function runReplayDemo() {
   console.log('=== Demo Complete ===');
   console.log(`\nReplay allows inspection of ${replayResult.decisions_replayed} decisions without re-executing`);
   console.log('Useful for debugging, auditing, and regression testing agent behavior');
+
+  // Cleanup resources to allow script to exit
+  await cleanup();
 }
 
 // Run the demo

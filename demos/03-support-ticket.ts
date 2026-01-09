@@ -13,6 +13,7 @@
  */
 
 import { traceCapture } from '../src/trace/index.ts';
+import { cleanup } from '../src/db/connection.ts';
 
 // Support ticket data structures
 interface Ticket {
@@ -451,6 +452,9 @@ async function runSupportTicketDemo() {
   console.log(
     'and demonstrates human-in-the-loop approval for escalation decisions.'
   );
+
+  // Cleanup resources to allow script to exit
+  await cleanup();
 }
 
 // Run the demo

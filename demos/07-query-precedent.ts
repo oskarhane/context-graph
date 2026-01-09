@@ -15,6 +15,7 @@
 
 import { traceCapture, tracePersister } from '../src/trace/index.ts';
 import { traceQueries } from '../src/api/queries.ts';
+import { cleanup } from '../src/db/connection.ts';
 
 // Data structures
 interface DiscountRequest {
@@ -425,6 +426,9 @@ async function runQueryPrecedentDemo() {
   console.log('  - Enables agents to learn from past decisions\n');
 
   console.log(`New trace ID: ${new_trace_id}`);
+
+  // Cleanup resources to allow script to exit
+  await cleanup();
 }
 
 // Run the demo

@@ -13,6 +13,7 @@
  */
 
 import { traceCapture } from '../src/trace/index.ts';
+import { cleanup } from '../src/db/connection.ts';
 
 // Realistic e-commerce data structures
 interface Product {
@@ -352,6 +353,9 @@ async function runEcommerceDemo() {
   console.log(
     'Each decision links to the order_id and customer_id for easy querying.'
   );
+
+  // Cleanup resources to allow script to exit
+  await cleanup();
 }
 
 // Run the demo
