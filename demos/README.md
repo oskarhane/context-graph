@@ -96,3 +96,73 @@ bun run demo-agent
 - Real AI agent decision-making captured in trace graph
 - Neo4j query output for exploring trace in database
 - Example output available in [09-full-demo-agent-result.md](09-full-demo-agent-result.md)
+
+## Verifying Demos
+
+> **📋 For detailed verification documentation, see [VERIFICATION.md](./VERIFICATION.md)**
+
+### Running All Demos
+
+To verify all demos execute correctly:
+
+```bash
+bun run verify-demos
+```
+
+This runs all demos (01-09) sequentially, clearing the target database before each run. Each demo is validated for correct exit codes and expected output patterns.
+
+**Example output:**
+```
+Running demos in database: demo
+✓ 01-basic-trace.ts (passed)
+✓ 02-ecommerce-order.ts (passed)
+✓ 03-support-ticket.ts (passed)
+✓ 04-finance-reconciliation.ts (passed)
+✓ 05-multi-agent.ts (passed)
+✓ 06-replay-debug.ts (passed)
+✓ 07-query-precedent.ts (passed)
+✓ 08-bulk-analysis.ts (passed)
+✓ 09-full-demo-agent.ts (passed)
+
+Summary: 9/9 demos passed
+```
+
+### Custom Database Target
+
+Use the `NEO4J_DATABASE` environment variable to run demos against a different database:
+
+```bash
+NEO4J_DATABASE=mydb bun run verify-demos
+```
+
+The database will be automatically created if it doesn't exist.
+
+### Clearing Database
+
+To manually clear the target database:
+
+```bash
+bun run clear-db
+```
+
+This removes all nodes and relationships from the target database (defaults to "demo").
+
+**Example with custom database:**
+```bash
+NEO4J_DATABASE=mydb bun run clear-db
+```
+
+**Example output:**
+```
+Database 'mydb' cleared: 47 nodes deleted
+```
+
+### Demo 09 Requirements
+
+Demo 09 (full-demo-agent.ts) requires the Anthropic API key to run:
+
+```bash
+ANTHROPIC_API_KEY=sk-... bun run verify-demos
+```
+
+If `ANTHROPIC_API_KEY` is not set, demo 09 will be skipped with a warning (not counted as failure).

@@ -1,0 +1,22 @@
+Implementation plan created. Summary:
+
+**PRD Updates:**
+- Fixed all story heading markers from `### US-XXX:` to `### [ ] US-XXX:` 
+- Added Routing Policy section to PRD
+
+**Implementation Plan Created:**
+- 7 tasks grouped by user story (US-001 through US-007)
+- Each task self-contained with scope, acceptance criteria, verification commands
+- Priority order: clear-db script → verify-demos script → output validation (01-08) → demo 09 handling → npm scripts → docs
+- Notes section covers discoveries (existing patterns in setup-test-db.ts, connection helpers), risks (API timeouts, permissions), and dependencies
+
+**Key Gaps Identified:**
+- All verification functionality missing - need to build from scratch
+- Scripts directory exists but only has test setup scripts
+- Need special handling for demo 09 (ANTHROPIC_API_KEY check, skip if missing)
+- Database default differs between existing code ("neo4j") and PRD requirement ("demo") - plan accounts for this
+
+**Unresolved Questions (per CLAUDE.md instruction):**
+- Timeout per demo? Default 30s?
+- Verbose mode for debugging?
+- Retry logic for demo 09 API failures?

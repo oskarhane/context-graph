@@ -1,0 +1,28 @@
+Perfect! US-003 is complete. Here's a summary:
+
+## US-003 Complete
+
+Added `"verify-demos": "bun run scripts/verify-demos.ts"` to package.json scripts section.
+
+### What was implemented:
+- Added npm script for convenient demo verification
+- Command runs all 9 demos sequentially with database clearing
+- Shows pass/fail summary as required
+
+### Verification:
+- ✓ `bun run typecheck` passes
+- ✓ `bun run verify-demos` executes correctly, runs all demos, shows summary
+- ✓ All acceptance criteria checked in PRD
+- ✓ Implementation plan updated
+- ✓ Progress log updated
+
+### Commits:
+- 6644e34 US-003: Add verify-demos npm script
+- 3e2221c Log US-003 completion
+- e602677 US-003: Final activity log update
+
+### Working tree: clean
+
+### Remaining stories:
+- US-006: Add clear-db npm script
+- US-007: Document verification process

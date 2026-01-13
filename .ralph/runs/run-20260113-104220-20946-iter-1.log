@@ -1,0 +1,12 @@
+US-006 complete. Story added clear-db npm script to package.json. All acceptance criteria verified:
+- Script added: `"clear-db": "bun run scripts/clear-db.ts"`
+- Uses NEO4J_DATABASE env (defaults "demo")
+- Tested clearing demo db (8 nodes) and creating/clearing custom mydb
+- Prints confirmation: "Database '<name>' cleared: X nodes deleted"
+- Typecheck passes
+
+Commits:
+- 925caa7 US-006: Add clear-db npm script
+- 95e64ce Log US-006 completion
+
+US-007 remains unchecked. No completion signal.

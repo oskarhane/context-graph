@@ -1,0 +1,25 @@
+# Error Log
+
+> Failures and repeated issues. Use this to add guardrails.
+
+[2026-01-13 10:32:58] ITERATION 2 command failed (status=1)
+[2026-01-13 10:32:58] ITERATION 2 left uncommitted changes; review run summary at /Users/oskarhane/Development/tmp/context-graph/.ralph/runs/run-20260113-100348-91761-iter-2.md
+[2026-01-13 10:32:59] ITERATION 2 exited non-zero; review /Users/oskarhane/Development/tmp/context-graph/.ralph/runs/run-20260113-100348-91761-iter-2.log
+[2026-01-13 10:37:23] ITERATION 3 left uncommitted changes; review run summary at /Users/oskarhane/Development/tmp/context-graph/.ralph/runs/run-20260113-100348-91761-iter-3.md
+[2026-01-13 10:41:56] ITERATION 1 command failed (status=130)
+[2026-01-13 10:41:56] ITERATION 1 left uncommitted changes; review run summary at /Users/oskarhane/Development/tmp/context-graph/.ralph/runs/run-20260113-102750-6426-iter-1.md
+[2026-01-13 10:41:57] ITERATION 1 exited non-zero; review /Users/oskarhane/Development/tmp/context-graph/.ralph/runs/run-20260113-102750-6426-iter-1.log
+[2026-01-13 10:44:05] ITERATION 1 left uncommitted changes; review run summary at /Users/oskarhane/Development/tmp/context-graph/.ralph/runs/run-20260113-104220-20946-iter-1.md
+[2026-01-13 10:46:14] ITERATION 1 left uncommitted changes; review run summary at /Users/oskarhane/Development/tmp/context-graph/.ralph/runs/run-20260113-104422-25205-iter-1.md
+[2026-01-13 10:57:01] ITERATION 1 command failed (status=130)
+[2026-01-13 10:58:07] ITERATION 1 command failed (status=130)
+[2026-01-13 11:04:25] ITERATION 1 left uncommitted changes; review run summary at /Users/oskarhane/Development/tmp/context-graph/.ralph/runs/run-20260113-105835-67777-iter-1.md
+[2026-01-13 11:35:59] ITERATION 1 command failed (status=130)
+[2026-01-13 11:36:00] ITERATION 1 left uncommitted changes; review run summary at /Users/oskarhane/Development/tmp/context-graph/.ralph/runs/run-20260113-111302-73621-iter-1.md
+[2026-01-13 11:36:00] ITERATION 1 exited non-zero; review /Users/oskarhane/Development/tmp/context-graph/.ralph/runs/run-20260113-111302-73621-iter-1.log
+[2026-01-13 11:43:56] ITERATION 1 left uncommitted changes; review run summary at /Users/oskarhane/Development/tmp/context-graph/.ralph/runs/run-20260113-113609-84104-iter-1.md
+[2026-01-13 11:48:28] ITERATION 1 left uncommitted changes; review run summary at /Users/oskarhane/Development/tmp/context-graph/.ralph/runs/run-20260113-114433-89889-iter-1.md
+[2026-01-13 11:53:00] ITERATION 2 left uncommitted changes; review run summary at /Users/oskarhane/Development/tmp/context-graph/.ralph/runs/run-20260113-114433-89889-iter-2.md
+[2026-01-13 11:58:24] ITERATION 1 left uncommitted changes; review run summary at /Users/oskarhane/Development/tmp/context-graph/.ralph/runs/run-20260113-115459-98272-iter-1.md
+[2026-01-13 12:09:24] ITERATION 2 left uncommitted changes; review run summary at /Users/oskarhane/Development/tmp/context-graph/.ralph/runs/run-20260113-115459-98272-iter-2.md
+[2026-01-13 12:17:06] ITERATION 3 left uncommitted changes; review run summary at /Users/oskarhane/Development/tmp/context-graph/.ralph/runs/run-20260113-115459-98272-iter-3.md

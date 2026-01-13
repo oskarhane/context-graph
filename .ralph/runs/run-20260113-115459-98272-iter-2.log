@@ -1,0 +1,43 @@
+Perfect! US-006 is complete. Let me create a final summary of what was accomplished:
+
+## Summary
+
+✅ **US-006: Enhance verification script - output validation** - COMPLETE
+
+### What Was Implemented
+
+Enhanced the verification script (`scripts/verify-demos.ts`) with three new validation checks to catch silent failures:
+
+1. **Trace ID Validation** (lines 186-204)
+   - Verifies all demos produce a Trace ID in their output
+   - Supports multiple formats: "Trace ID:", "trace_id", "Trace ID for", "New trace ID:", "trace IDs:"
+   - Reports specific error: "Missing expected output: Trace ID:"
+
+2. **Completion Marker Validation** (lines 206-216)
+   - Explicitly verifies completion marker appears in stdout
+   - Not just used for process control timing
+   - Reports: "Missing completion marker: <marker>"
+
+3. **Error Message Detection** (lines 218-242)
+   - Catches negative case: demo exits 0 but prints error messages
+   - Specific patterns to avoid false positives: "❌ Error:", "Error in ", "Failed to ", "Exception:", etc.
+   - Reports: "Demo output contains error messages despite exit code 0"
+
+### Verification
+- ✅ All 9 demos pass with enhanced validation
+- ✅ Typecheck passes
+- ✅ No false positives triggered
+
+### Commits
+- `602926b` feat(verify): add enhanced output validation
+- `df653d3` docs(ralph): Update progress log with US-006 completion
+- `4d85904` docs(ralph): Add run summary for US-006
+
+### Files Changed
+- `scripts/verify-demos.ts` - Enhanced validation
+- `.ralph/IMPLEMENTATION_PLAN.md` - US-006 tasks documented
+- `.agents/tasks/prd.md` - US-006 marked complete
+- `.ralph/progress.md` - Progress entry added
+- `.ralph/runs/run-20260113-115459-98272-iter-2.md` - Run summary created
+
+Working tree is clean. US-007 remains for future iteration.

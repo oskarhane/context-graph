@@ -1,0 +1,25 @@
+## US-001 Complete
+
+Implemented `scripts/clear-db.ts` with:
+- NEO4J_DATABASE env var support (defaults to "demo")
+- Database existence check via SHOW DATABASES
+- Database creation with CREATE DATABASE IF NOT EXISTS
+- Wait logic for newly created databases to become online
+- Full database clearing via MATCH (n) DETACH DELETE n
+- Graceful error handling
+
+Verified:
+- Typecheck: PASS
+- Demo db clearing: PASS (0 nodes deleted)
+- Custom db creation/clearing: PASS (testclear db created, waited for online, 0 nodes deleted)
+
+Files changed:
+- scripts/clear-db.ts (new)
+- .ralph/IMPLEMENTATION_PLAN.md (US-001 marked complete)
+- .agents/tasks/prd.md (US-001 all acceptance criteria + story marked complete)
+- .ralph/progress.md (entry added)
+- .ralph/activity.log (events logged)
+
+No-commit run per instructions (No-commit: true).
+
+6 stories remain (US-002 through US-007).

@@ -243,6 +243,14 @@ Approve or reject? Provide clear reasoning.`;
   }
 }
 
+// Check for API key
+if (!process.env.ANTHROPIC_API_KEY) {
+  console.error("❌ Error: ANTHROPIC_API_KEY environment variable not set");
+  console.error("This demo requires an Anthropic API key to function.");
+  console.error("Set the key via: export ANTHROPIC_API_KEY=your-key-here\n");
+  process.exit(1);
+}
+
 // Run demo with sample applicant
 console.log("🚀 Loan Approval Agent Demo\n");
 console.log("=".repeat(60));
@@ -272,6 +280,8 @@ console.log("   UNWIND nodes AS b");
 console.log("   WITH nodes, a, b WHERE elementId(a) < elementId(b)");
 console.log("   OPTIONAL MATCH (a)-[r]-(b)");
 console.log("   RETURN nodes, collect(DISTINCT r) AS relationships\n");
+
+console.log("=== Demo Complete ===\n");
 
 // Close Neo4j driver to allow script to exit
 await closeDriver();

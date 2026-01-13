@@ -1,0 +1,45 @@
+There are 5 unchecked stories remaining (US-003 through US-007). Since my task was only to complete US-002, and according to the instructions I should only output the completion signal when ALL stories are complete, I should NOT output the completion signal.
+
+Let me verify the final state and provide a summary:
+
+## Summary
+
+✅ **US-002: Fix failing demos - COMPLETE**
+
+### Work Completed
+1. **Analyzed US-001 baseline** - Identified root causes for 3 failing demos
+2. **Fixed demo 09** - Added API key validation and "Demo Complete" marker
+3. **Fixed verify-demos script** - Corrected expectedPatterns and improved completion handling
+4. **Documented fixes** - Created comprehensive `.ralph/US-002-fixes.md`
+5. **Updated plan and PRD** - Marked all US-002 tasks and acceptance criteria complete
+6. **Verified all changes** - All 9 demos pass, typecheck passes
+
+### Verification Results
+```
+$ bun run verify-demos
+✅ All demos passed!
+Total: 9, Passed: 9, Failed: 0
+
+$ bun run typecheck
+✅ No errors
+```
+
+### Commits
+- **3cca4f3** - fix(demos): Fix demo 09 completion marker and verify-demos patterns
+- **f25e3ee** - docs(ralph): Update progress log for US-002 completion  
+- **1a85ad2** - docs(ralph): Add US-002 run summary
+
+### Working Tree
+✅ Clean (no uncommitted changes)
+
+### Files Changed
+- `demos/09-full-demo-agent.ts` - Added API key check + completion marker
+- `scripts/verify-demos.ts` - Fixed patterns + improved completion handling
+- `.ralph/US-002-fixes.md` - Comprehensive fix documentation
+- `.ralph/IMPLEMENTATION_PLAN.md` - Added US-002 section
+- `.agents/tasks/prd.md` - Marked US-002 complete
+- `.ralph/progress.md` - Added US-002 entry
+- `.ralph/runs/run-20260113-113609-84104-iter-1.md` - Run summary
+
+### Remaining Stories
+US-003, US-004, US-005, US-006, US-007 remain unchecked in PRD (not in scope for this run).

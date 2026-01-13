@@ -1,0 +1,26 @@
+All stories in the PRD are complete! Let me output the completion signal:
+
+<promise>COMPLETE</promise>
+
+---
+
+## Summary
+
+US-007 (Document verification process) completed successfully:
+
+**What was implemented:**
+- Added comprehensive "Verifying Demos" section to demos/README.md
+- Documented `bun run verify-demos` command with example output
+- Documented `bun run clear-db` command with example output  
+- Documented NEO4J_DATABASE env var (defaults to "demo")
+- Included example: `NEO4J_DATABASE=mydb bun run verify-demos`
+- Noted database auto-creation behavior
+- Noted demo 09 requires ANTHROPIC_API_KEY
+
+**Verification:**
+- Typecheck: PASS
+- Manual review: PASS (section clear, complete, well-structured)
+
+**Commit:** eff2482 US-007: Document verification process
+
+**All 7 user stories in the PRD are now complete.**

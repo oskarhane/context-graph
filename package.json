@@ -11,7 +11,9 @@
     "test": "NEO4J_DATABASE=test bun test",
     "setup-test-db": "bun run scripts/setup-test-db.ts",
     "api": "bun run src/api/index.ts",
-    "demo-agent": "bun run demos/09-full-demo-agent.ts"
+    "demo-agent": "bun run demos/09-full-demo-agent.ts",
+    "verify-demos": "bun run scripts/verify-demos.ts",
+    "clear-db": "bun run scripts/clear-db.ts"
   },
   "devDependencies": {
     "@types/bun": "latest"
