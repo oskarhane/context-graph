@@ -12,7 +12,9 @@ export function getDriver(): Driver {
       throw new Error('NEO4J_URL, NEO4J_USER, NEO4J_PASS must be set in .env');
     }
 
-    driver = neo4j.driver(url, neo4j.auth.basic(user, pass));
+    driver = neo4j.driver(url, neo4j.auth.basic(user, pass), {
+      disableLosslessIntegers: true,
+    });
   }
 
   return driver;
